@@ -73,16 +73,19 @@
 
                         <div class="car-image">
                             <img
-                                src="{{ (str_starts_with($mobil->gambar, 'mobils/') ? asset('storage/'.$mobil->gambar) : asset($mobil->gambar)) }}"
+                                src="{{ str_starts_with($mobil->gambar, 'mobils/')
+                                    ? asset('storage/'.$mobil->gambar)
+                                    : asset($mobil->gambar) }}"
                                 alt="{{ $mobil->nama_mobil }}"
                                 loading="lazy"
-                                onerror="this.onerror=null;this.src='{{ asset('images/avanza.jpg') }}';"
+                                data-fallback="{{ asset('images/avanza.jpg') }}"
+                                onerror="this.onerror=null; this.src=this.dataset.fallback;"
                             >
 
-                            <span class="status-badge {{ strtolower($mobil->status) === 'terjual' ? 'status-sold' : '' }}">
-                                {{ $mobil->status }}
-                            </span>
-                        </div>
+    <span class="status-badge {{ strtolower($mobil->status) === 'terjual' ? 'status-sold' : '' }}">
+        {{ $mobil->status }}
+    </span>
+</div>
 
                         <div class="car-info">
 
