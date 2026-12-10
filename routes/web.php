@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\AdminAuthController;
+use App\Http\Controllers\Admin\PasswordController;
 use App\Http\Controllers\Admin\ArtikelAdminController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\MobilAdminController;
@@ -39,4 +40,7 @@ Route::prefix('admin')
         Route::put('/profil', [ProfilAdminController::class, 'update'])->name('profil.update');
 
         Route::get('/laporan/mobil', [ReportController::class, 'mobil'])->name('reports.mobil');
+
+        Route::get('/password', [PasswordController::class, 'edit'])->name('password.edit');
+        Route::put('/password', [PasswordController::class, 'update'])->name('password.update');
     });

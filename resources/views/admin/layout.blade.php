@@ -243,6 +243,7 @@
             <a href="{{ route('admin.artikels.index') }}">Artikel / Berita</a>
             <a href="{{ route('admin.profil.edit') }}">Profil Perusahaan</a>
             <a href="{{ route('admin.reports.mobil') }}">Cetak Laporan PDF</a>
+            <a href="{{ route('admin.password.edit') }}">Ganti Password</a>
             <a href="{{ route('home') }}" target="_blank" rel="noopener">Lihat Website</a>
         </aside>
 
